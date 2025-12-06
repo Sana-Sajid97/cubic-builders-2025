@@ -1,5 +1,6 @@
 -- Supabase Migration: Create tables for blockchain events and analytics
 -- Run this in your Supabase SQL Editor
+-- This script is idempotent - safe to run multiple times
 
 -- Table for storing normalized blockchain events
 CREATE TABLE IF NOT EXISTS blockchain_events (
@@ -41,6 +42,12 @@ CREATE INDEX IF NOT EXISTS idx_analytics_metrics_type_token ON analytics_metrics
 ALTER TABLE blockchain_events ENABLE ROW LEVEL SECURITY;
 ALTER TABLE analytics_metrics ENABLE ROW LEVEL SECURITY;
 
+-- Drop existing policies if they exist (to make script re-runnable)
+DROP POLICY IF EXISTS "Enable read access for all users" ON blockchain_events;
+DROP POLICY IF EXISTS "Enable insert access for all users" ON blockchain_events;
+DROP POLICY IF EXISTS "Enable read access for all users" ON analytics_metrics;
+DROP POLICY IF EXISTS "Enable insert access for all users" ON analytics_metrics;
+
 -- Create policies for public access (adjust based on your security needs)
 CREATE POLICY "Enable read access for all users" ON blockchain_events
   FOR SELECT USING (true);
@@ -72,5 +79,20 @@ SELECT DISTINCT ON (metric_type, token)
 FROM analytics_metrics
 ORDER BY metric_type, token, calculated_at DESC;
 
-COMMENT ON TABLE blockchain_events IS 'Stores normalized blockchain events from EasyConnect webhooks';
-COMMENT ON TABLE analytics_metrics IS 'Stores computed analytics metrics (TVL, slippage, whale activity, etc.)';
+-- Add comments
+DO $$ 
+BEGIN
+  IF NOT EXISTS (
+    SELECT 1 FROM pg_description 
+    WHERE objoid = 'blockchain_events'::regclass
+  ) THEN
+    COMMENT ON TABLE blockchain_events IS 'Stores normalized blockchain events from EasyConnect webhooks';
+  END IF;
+  
+  IF NOT EXISTS (
+    SELECT 1 FROM pg_description 
+    WHERE objoid = 'analytics_metrics'::regclass
+  ) THEN
+    COMMENT ON TABLE analytics_metrics IS 'Stores computed analytics metrics (TVL, slippage, whale activity, etc.)';
+  END IF;
+END $$;
