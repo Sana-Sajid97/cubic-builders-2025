@@ -1,6 +1,6 @@
 # 🚀 Real-Time Blockchain Analytics Engine
 
-AI-powered real-time analytics solution developed for the Cubic Hackathon to solve blockchain data processing and analytics challenges.
+AI-powered real-time analytics solution developed for the Cubic Builders 2025 Hackathon to solve blockchain data processing and analytics challenges.
 
 ## 📋 Overview
 
@@ -50,7 +50,7 @@ This project provides a comprehensive real-time analytics engine for blockchain 
 ## 📁 Project Structure
 
 ```
-cubic-hackathon-x/
+cubic-builders-2025/
 ├── src/
 │   ├── config/              # Configuration files
 │   │   ├── env.ts          # Environment variables
@@ -79,7 +79,7 @@ cubic-hackathon-x/
 │   ├── app.ts              # Express app setup
 │   └── server.ts           # Server entry point
 ├── dist/                   # Compiled JavaScript (generated)
-├── .env                    # Environment variables
+├── test.sh                 # Test script
 ├── tsconfig.json          # TypeScript configuration
 └── package.json           # Dependencies and scripts
 ```
@@ -95,8 +95,8 @@ cubic-hackathon-x/
 
 1. **Clone the repository**
 ```bash
-git clone https://github.com/yourusername/cubic-hackathon-x.git
-cd cubic-hackathon-x
+git clone https://github.com/yourusername/cubic-builders-2025.git
+cd cubic-builders-2025
 ```
 
 2. **Install dependencies**
@@ -106,7 +106,7 @@ npm install
 
 3. **Configure environment variables**
 
-Create a `.env` file in the root directory:
+You can set environment variables directly or create a `.env` file:
 ```env
 PORT=3000
 WS_PORT=8080
@@ -499,33 +499,32 @@ ws.run_forever()
 
 ### Environment Variables
 
-Create a `.env` file in the project root:
+You can set these environment variables or create a `.env` file in the project root:
 
 ```env
 # Server Configuration
-PORT=3000                    # HTTP server port
-WS_PORT=8080                # WebSocket server port
+PORT=3000                    # HTTP server port (default: 3000)
+WS_PORT=8080                # WebSocket server port (default: 8080)
 NODE_ENV=development        # Environment: development | production
 
 # Blockchain Configuration
-RPC_URL=https://eth-mainnet.g.alchemy.com/v2/your-api-key
-
-# Analytics Configuration (optional)
-WHALE_THRESHOLD=10000       # Minimum amount for whale detection
-CACHE_TTL=60000            # Cache TTL in milliseconds
+RPC_URL=                    # Your RPC endpoint URL (optional)
 ```
+
+**Note:** All environment variables have defaults, so the application will run without a `.env` file.
 
 ### Constants
 
 Edit `src/config/constants.ts` to customize:
 
 ```typescript
-export const CACHE_TTL = 60000;           // 1 minute cache TTL
+export const CACHE_TTL = 60 * 1000;       // 1 minute cache TTL
 export const MAX_CACHE_SIZE = 1000;       // Maximum cached events
 export const WHALE_THRESHOLD = 10000;     // Whale transaction threshold
 export const SLIPPAGE_THRESHOLD = 0.05;   // 5% slippage threshold
-export const BROADCAST_INTERVAL = 2000;   // WebSocket broadcast interval (ms)
 ```
+
+**Note:** WebSocket broadcast interval is configured in `src/server.ts` (default: 2000ms).
 
 ---
 
@@ -582,7 +581,7 @@ wscat -c ws://localhost:8080
 ### Scripts
 
 ```bash
-# Development mode with auto-reload
+# Development mode with auto-reload (using tsx)
 npm run dev
 
 # Build TypeScript to JavaScript
@@ -593,10 +592,12 @@ npm start
 
 # Run tests (when implemented)
 npm test
-
-# Type checking
-npm run type-check
 ```
+
+**Development Details:**
+- Uses `tsx watch` for hot-reloading in development
+- TypeScript strict mode enabled with advanced type safety
+- ES Modules (ESM) with `.js` extensions in imports
 
 ### Adding New Analytics
 
@@ -685,11 +686,11 @@ EADDRINUSE: address already in use :::8080
 
 **Solution:**
 ```bash
-# Find and kill process on port 8080
+# macOS: Find and kill process on port 8080
 lsof -ti:8080 | xargs kill -9
 
-# Or change WS_PORT in .env
-WS_PORT=8081
+# Or change WS_PORT environment variable
+WS_PORT=8081 npm run dev
 ```
 
 ### TypeScript Compilation Errors
@@ -773,18 +774,13 @@ docker run -p 3000:3000 -p 8080:8080 blockchain-analytics
 ### Environment-Specific Configs
 
 **Development:**
-```env
-NODE_ENV=development
-PORT=3000
-WS_PORT=8080
+```bash
+PORT=3000 WS_PORT=8080 npm run dev
 ```
 
 **Production:**
-```env
-NODE_ENV=production
-PORT=80
-WS_PORT=8080
-RPC_URL=https://mainnet.infura.io/v3/your-key
+```bash
+NODE_ENV=production PORT=80 WS_PORT=8080 npm start
 ```
 
 ---
@@ -815,7 +811,7 @@ ISC License
 
 ## 👥 Team
 
-Developed for the **Cubic Hackathon**
+Developed for **Cubic Builders 2025**
 
 ---
 
@@ -849,7 +845,7 @@ For issues and questions:
 
 ## 🙏 Acknowledgments
 
-- Built with ❤️ for the Cubic Hackathon
+- Built with ❤️ for the Cubic Builders 2025 Hackathon
 - Powered by TypeScript, Node.js, and Express
 - WebSocket real-time capabilities with ws library
 
