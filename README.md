@@ -1,6 +1,6 @@
 # 🚀 Real-Time Blockchain Analytics Engine
 
-AI-powered real-time analytics solution developed for the Cubic Builders 2025 Hackathon to solve blockchain data processing and analytics challenges.
+AI-powered real-time analytics solution developed for the **Qubic | Hack the Future** hackathon to solve blockchain data processing and analytics challenges.
 
 ## 📋 Overview
 
@@ -811,7 +811,7 @@ ISC License
 
 ## 👥 Team
 
-Developed for **Cubic Builders 2025**
+Developed for **Qubic | Hack the Future**
 
 ---
 
@@ -845,7 +845,7 @@ For issues and questions:
 
 ## 🙏 Acknowledgments
 
-- Built with ❤️ for the Cubic Builders 2025 Hackathon
+- Built with ❤️ for the **Qubic | Hack the Future** hackathon
 - Powered by TypeScript, Node.js, and Express
 - WebSocket real-time capabilities with ws library
 
