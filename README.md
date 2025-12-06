@@ -1,854 +1,226 @@
-# 🚀 Real-Time Blockchain Analytics Engine
+# Cubic Builders 2025 - Blockchain Analytics Backend
 
-AI-powered real-time analytics solution developed for the **Qubic | Hack the Future** hackathon to solve blockchain data processing and analytics challenges.
+Real-time blockchain analytics processing service with Supabase integration.
 
-## 📋 Overview
+## Features
 
-This project provides a comprehensive real-time analytics engine for blockchain events, featuring webhook processing, WebSocket broadcasting, and advanced analytics capabilities. It normalizes events from multiple blockchain sources, caches them efficiently, and provides real-time insights through WebSocket connections and REST APIs.
+✅ **Webhook Reception**: Receives blockchain events from EasyConnect  
+✅ **Event Processing**: Normalizes and categorizes blockchain events  
+✅ **Real-Time Analytics**: TVL, whale detection, slippage calculation, top transfers  
+✅ **Persistent Storage**: Supabase PostgreSQL database  
+✅ **WebSocket Broadcasting**: Real-time event updates to clients  
+✅ **RESTful API**: Complete analytics endpoints  
 
-## ✨ Features
-
-### Core Functionality
-- **🔄 Real-Time Event Processing**: Webhook-based event ingestion with instant processing
-- **📡 WebSocket Broadcasting**: Live event streaming to connected clients
-- **💾 Intelligent Caching**: TTL-based caching system for optimal performance
-- **📊 Advanced Analytics**: TVL computation, whale tracking, slippage estimation, and more
-- **🔍 Token-Specific Insights**: Detailed analytics per token/asset
-
-### Analytics Capabilities
-- **Total Value Locked (TVL)**: Real-time TVL tracking and changes
-- **Whale Detection**: Identify large transactions above configurable thresholds
-- **Top Transfers**: Track highest-value transactions
-- **Slippage Estimation**: Calculate estimated slippage for swap events
-- **Volume Metrics**: Compute trading volumes per token
-- **Participant Analysis**: Track unique addresses interacting with tokens
-
-## 🏗️ Architecture
+## Architecture
 
 ```
-┌─────────────────┐
-│  Webhook API    │ ──→ Event Normalization ──→ Cache
-└─────────────────┘                               │
-                                                  ↓
-┌─────────────────┐                         ┌──────────┐
-│  WebSocket      │ ←─── Broadcast ←────── │ Analytics│
-│  Clients        │                         │ Service  │
-└─────────────────┘                         └──────────┘
-                                                  ↑
-┌─────────────────┐                               │
-│  Analytics API  │ ──────────────────────────────┘
-└─────────────────┘
+EasyConnect Webhook → Process & Normalize → Supabase Database
+                                           ↓
+                                    In-Memory Cache
+                                           ↓
+                            Analytics Engine + WebSocket Broadcast
 ```
 
-### Tech Stack
-- **Runtime**: Node.js with TypeScript
+## Tech Stack
+
+- **Runtime**: Node.js + TypeScript
 - **Framework**: Express.js
-- **WebSockets**: ws library
-- **HTTP Client**: Axios
-- **Type Safety**: Full TypeScript with strict mode
+- **Database**: Supabase (PostgreSQL)
+- **Real-Time**: WebSocket (ws)
+- **Analytics**: Custom algorithms
 
-## 📁 Project Structure
+## Setup
 
-```
-cubic-builders-2025/
-├── src/
-│   ├── config/              # Configuration files
-│   │   ├── env.ts          # Environment variables
-│   │   └── constants.ts    # Application constants
-│   ├── controllers/         # Request handlers
-│   │   ├── webhook.controller.ts
-│   │   └── analytics.controller.ts
-│   ├── services/           # Business logic
-│   │   ├── eventProcessor.service.ts
-│   │   └── analytics.service.ts
-│   ├── routes/             # API routes
-│   │   ├── webhook.route.ts
-│   │   ├── analytics.route.ts
-│   │   └── agent.route.ts
-│   ├── core/               # Core functionality
-│   │   ├── analytics/      # Analytics algorithms
-│   │   ├── blockchain/     # Blockchain integrations
-│   │   ├── cache/          # Caching system
-│   │   └── normalization/  # Event normalization
-│   ├── sockets/            # WebSocket management
-│   │   └── websocket.ts
-│   ├── utils/              # Utilities
-│   │   ├── logger.ts
-│   │   ├── validator.ts
-│   │   └── types.ts
-│   ├── app.ts              # Express app setup
-│   └── server.ts           # Server entry point
-├── dist/                   # Compiled JavaScript (generated)
-├── test.sh                 # Test script
-├── tsconfig.json          # TypeScript configuration
-└── package.json           # Dependencies and scripts
-```
+### 1. Install Dependencies
 
-## 🚀 Getting Started
-
-### Prerequisites
-- **Node.js** 18+ ([Download](https://nodejs.org/))
-- **npm** or **yarn**
-- TypeScript knowledge (recommended)
-
-### Installation
-
-1. **Clone the repository**
-```bash
-git clone https://github.com/yourusername/cubic-builders-2025.git
-cd cubic-builders-2025
-```
-
-2. **Install dependencies**
 ```bash
 npm install
 ```
 
-3. **Configure environment variables**
+### 2. Configure Supabase
 
-You can set environment variables directly or create a `.env` file:
+1. Go to [Supabase](https://app.supabase.com) and create a new project
+2. Copy your project URL and anon key from Settings → API
+3. Run the SQL migration in Supabase SQL Editor:
+
+```bash
+# Open supabase/migration.sql and run it in your Supabase SQL Editor
+```
+
+### 3. Environment Variables
+
+Create a `.env` file (copy from `.env.example`):
+
+```bash
+cp .env.example .env
+```
+
+Edit `.env` with your Supabase credentials:
+
 ```env
-PORT=3000
-WS_PORT=8080
-NODE_ENV=development
-RPC_URL=https://your-rpc-endpoint.com
+SUPABASE_URL=https://your-project.supabase.co
+SUPABASE_ANON_KEY=your-anon-key-here
 ```
 
-4. **Run in development mode**
+### 4. Run the Server
+
 ```bash
+# Development
 npm run dev
-```
 
-The server will start on:
-- **HTTP API**: `http://localhost:3000`
-- **WebSocket**: `ws://localhost:8080`
-
-5. **Build for production**
-```bash
+# Build
 npm run build
+
+# Production
 npm start
 ```
 
-## 📡 API Documentation
+## API Endpoints
 
-### Base URLs
-- **REST API**: `http://localhost:3000`
-- **WebSocket**: `ws://localhost:8080`
+### Webhook
+- `POST /api/webhook` - Receive EasyConnect events
 
----
+### Analytics
+- `GET /api/analytics/metrics` - Get all metrics (TVL, whales, slippage, top transfers)
+- `GET /api/analytics/tvl` - Get Total Value Locked
+- `GET /api/analytics/whales` - Get whale activity
+- `GET /api/analytics/events` - Get all blockchain events
+- `GET /api/analytics/token/:token` - Get token-specific analytics
+- `GET /api/analytics/token/:token/metrics` - Get token metrics (TVL change, top transfers, slippage)
 
-### Webhook Endpoints
+### Agent (AI-Ready)
+- `GET /api/agent/query/token/:token/volume` - Get token trading volume
+- `GET /api/agent/query/token/:token/participants` - Get unique participants count
 
-#### POST `/api/webhook`
-Process incoming blockchain events.
+### Health
+- `GET /health` - Server health check
 
-**Request Body:**
-```json
-{
-  "event": "transfer",
-  "token": "0x123...",
-  "value": 1000,
-  "from": "0xabc...",
-  "to": "0xdef...",
-  "timestamp": 1234567890
-}
-```
+## WebSocket
 
-**Response:**
-```json
-{
-  "success": true,
-  "event": {
-    "id": "0x123...-1234567890",
-    "category": "transaction",
-    "type": "transfer",
-    "timestamp": 1234567890,
-    "amount": 1000,
-    "from": "0xabc...",
-    "to": "0xdef...",
-    "metadata": {
-      "token": "0x123..."
-    }
-  }
-}
-```
+Connect to `ws://localhost:8080` to receive real-time events:
 
-**Example:**
-```bash
-curl -X POST http://localhost:3000/api/webhook \
-  -H "Content-Type: application/json" \
-  -d '{
-    "event": "transfer",
-    "token": "0x123abc",
-    "value": 5000,
-    "from": "0xaaa111",
-    "to": "0xbbb222"
-  }'
-```
-
----
-
-### Analytics Endpoints
-
-#### GET `/api/analytics/metrics`
-Get all analytics metrics across all tokens.
-
-**Response:**
-```json
-{
-  "tvl": 50000,
-  "whales": [
-    {
-      "id": "0x...-123",
-      "amount": 15000,
-      "from": "0x...",
-      "to": "0x...",
-      "timestamp": 1234567890
-    }
-  ],
-  "slippage": 0.02,
-  "topTransfers": [
-    {
-      "id": "0x...",
-      "amount": 20000,
-      "timestamp": 1234567890
-    }
-  ]
-}
-```
-
-#### GET `/api/analytics/tvl`
-Get Total Value Locked across all events.
-
-**Response:**
-```json
-{
-  "tvl": 50000
-}
-```
-
-#### GET `/api/analytics/whales`
-Get whale transactions (amounts above threshold).
-
-**Query Parameters:**
-- `threshold` (optional): Minimum amount (default: 10000)
-
-**Response:**
-```json
-{
-  "whales": [
-    {
-      "id": "0x...-1234567890",
-      "amount": 15000,
-      "from": "0xabc...",
-      "to": "0xdef...",
-      "timestamp": 1234567890,
-      "type": "transfer"
-    }
-  ],
-  "count": 5
-}
-```
-
-#### GET `/api/analytics/events`
-Get all cached events.
-
-**Response:**
-```json
-{
-  "events": [
-    {
-      "id": "0x...",
-      "category": "transaction",
-      "type": "transfer",
-      "amount": 1000,
-      "timestamp": 1234567890
-    }
-  ],
-  "count": 42
-}
-```
-
-#### GET `/api/analytics/token/:token`
-Get all events for a specific token address.
-
-**Parameters:**
-- `token`: Token contract address
-
-**Response:**
-```json
-{
-  "token": "0x123...",
-  "count": 10,
-  "totalValue": 5000,
-  "events": [
-    {
-      "id": "0x...",
-      "amount": 500,
-      "type": "transfer",
-      "timestamp": 1234567890
-    }
-  ]
-}
-```
-
-#### GET `/api/analytics/metrics/:token`
-Get detailed analytics metrics for a specific token.
-
-**Parameters:**
-- `token`: Token contract address
-
-**Response:**
-```json
-{
-  "token": "0x123...",
-  "tvl": {
-    "token": "0x123...",
-    "totalValue": 5000,
-    "changePercent": 12.5,
-    "eventCount": 10
-  },
-  "topTransfers": [
-    {
-      "id": "0x...",
-      "amount": 2000,
-      "from": "0x...",
-      "to": "0x...",
-      "timestamp": 1234567890
-    }
-  ],
-  "estimatedSlippage": 0.03,
-  "volume": 5000,
-  "uniqueParticipants": 15
-}
-```
-
----
-
-### Agent Endpoints
-
-#### GET `/api/agent/query/:token`
-Query comprehensive token data for AI agents.
-
-**Parameters:**
-- `token`: Token contract address
-
-**Response:**
-```json
-{
-  "token": "0x123...",
-  "tvl": {
-    "totalValue": 5000,
-    "changePercent": 12.5
-  },
-  "topTransfers": [...],
-  "estimatedSlippage": 0.03,
-  "recentEvents": [...],
-  "volume": 5000,
-  "participants": 15
-}
-```
-
-#### POST `/api/agent/prepare_multisig_tx`
-Prepare unsigned multisig transaction (demo endpoint).
-
-**Request Body:**
-```json
-{
-  "token": "0x123...",
-  "amount": 1000,
-  "to": "0xabc..."
-}
-```
-
-**Response:**
-```json
-{
-  "success": true,
-  "unsignedTx": {
-    "to": "0xabc...",
-    "value": "1000",
-    "data": "0x...",
-    "nonce": 42
-  }
-}
-```
-
----
-
-### Health Check
-
-#### GET `/health`
-Check server health status.
-
-**Response:**
-```json
-{
-  "status": "ok",
-  "timestamp": "2024-01-01T12:00:00.000Z",
-  "uptime": 3600
-}
-```
-
----
-
-## 🔌 WebSocket Connection
-
-### Connect to WebSocket
-
-**JavaScript/Node.js:**
-```javascript
-const WebSocket = require('ws');
-const ws = new WebSocket('ws://localhost:8080');
-
-ws.on('open', () => {
-  console.log('✅ Connected to real-time blockchain updates');
-});
-
-ws.on('message', (data) => {
-  const event = JSON.parse(data);
-  console.log('📡 Received:', event);
-});
-
-ws.on('error', (error) => {
-  console.error('❌ WebSocket error:', error);
-});
-```
-
-**Browser:**
 ```javascript
 const ws = new WebSocket('ws://localhost:8080');
-
-ws.onopen = () => {
-  console.log('✅ Connected to WebSocket');
-};
 
 ws.onmessage = (event) => {
   const data = JSON.parse(event.data);
-  console.log('📡 New event:', data);
+  console.log('New event:', data);
 };
 ```
 
-**Python:**
-```python
-import websocket
-import json
+## EasyConnect Webhook Format
 
-def on_message(ws, message):
-    data = json.loads(message)
-    print(f"📡 Received: {data}")
+Send POST requests to `/api/webhook` with:
 
-def on_open(ws):
-    print("✅ Connected to WebSocket")
-
-ws = websocket.WebSocketApp(
-    "ws://localhost:8080",
-    on_message=on_message,
-    on_open=on_open
-)
-
-ws.run_forever()
-```
-
-### WebSocket Events
-
-**Connection Event:**
 ```json
 {
-  "type": "connected",
-  "message": "Connected to real-time blockchain updates"
+  "event": "transfer",
+  "token": "QBC",
+  "value": 1000,
+  "from": "0x123...",
+  "to": "0x456..."
 }
 ```
 
-**New Event Broadcast:**
-```json
-{
-  "type": "new_event",
-  "event": {
-    "id": "0x...-1234567890",
-    "category": "transaction",
-    "type": "transfer",
-    "amount": 1000,
-    "from": "0xabc...",
-    "to": "0xdef...",
-    "timestamp": 1234567890,
-    "metadata": {}
-  }
-}
+## Database Schema
+
+### blockchain_events
+- `id` - Unique event identifier
+- `category` - Event category (transaction, liquidity, etc.)
+- `type` - Event type
+- `timestamp` - Event timestamp (Unix)
+- `amount` - Transaction amount
+- `from` - Sender address
+- `to` - Recipient address
+- `metadata` - Additional event data (JSONB)
+- `created_at` - Database insert time
+
+### analytics_metrics
+- `id` - UUID
+- `metric_type` - Type of metric (tvl, slippage, whales, etc.)
+- `token` - Token symbol (optional)
+- `value` - Metric value (JSONB)
+- `calculated_at` - Calculation timestamp
+- `metadata` - Additional metric data (JSONB)
+
+## Analytics Algorithms
+
+### TVL (Total Value Locked)
+Sums all deposit/liquidity events minus withdrawals
+
+### Whale Detection
+Identifies transactions above threshold (default: 10,000 units)
+
+### Slippage Calculation
+Compares latest price to average: `((latest - avg) / avg) * 100`
+
+### Top Transfers
+Sorts and returns top N transfers by amount
+
+## Project Structure
+
+```
+src/
+├── app.ts                  # Express app setup
+├── server.ts              # Server entry point
+├── config/
+│   ├── constants.ts       # App constants
+│   └── env.ts            # Environment config
+├── controllers/
+│   ├── analytics.controller.ts
+│   └── webhook.controller.ts
+├── core/
+│   ├── analytics/        # Analytics algorithms
+│   ├── blockchain/       # RPC client (placeholder)
+│   ├── cache/           # In-memory cache
+│   └── normalization/   # Event normalization
+├── routes/
+│   ├── agent.route.ts
+│   ├── analytics.route.ts
+│   └── webhook.route.ts
+├── services/
+│   ├── analytics.service.ts      # Analytics logic
+│   ├── database.service.ts       # Supabase integration
+│   └── eventProcessor.service.ts # Event processing
+├── sockets/
+│   └── websocket.ts      # WebSocket server
+└── utils/
+    ├── logger.ts         # Logging utility
+    ├── types.ts          # TypeScript types
+    └── validator.ts      # Input validation
 ```
 
-**Periodic Updates (every 2 seconds):**
-```json
-{
-  "type": "EVENTS_UPDATE",
-  "payload": [
-    {
-      "id": "0x...",
-      "amount": 1000,
-      "type": "transfer"
-    }
-  ],
-  "timestamp": 1234567890,
-  "count": 42
-}
-```
-
----
-
-## ⚙️ Configuration
-
-### Environment Variables
-
-You can set these environment variables or create a `.env` file in the project root:
-
-```env
-# Server Configuration
-PORT=3000                    # HTTP server port (default: 3000)
-WS_PORT=8080                # WebSocket server port (default: 8080)
-NODE_ENV=development        # Environment: development | production
-
-# Blockchain Configuration
-RPC_URL=                    # Your RPC endpoint URL (optional)
-```
-
-**Note:** All environment variables have defaults, so the application will run without a `.env` file.
-
-### Constants
-
-Edit `src/config/constants.ts` to customize:
-
-```typescript
-export const CACHE_TTL = 60 * 1000;       // 1 minute cache TTL
-export const MAX_CACHE_SIZE = 1000;       // Maximum cached events
-export const WHALE_THRESHOLD = 10000;     // Whale transaction threshold
-export const SLIPPAGE_THRESHOLD = 0.05;   // 5% slippage threshold
-```
-
-**Note:** WebSocket broadcast interval is configured in `src/server.ts` (default: 2000ms).
-
----
-
-## 🧪 Testing
-
-### Manual Testing
-
-**1. Start the server:**
-```bash
-npm run dev
-```
-
-**2. Test webhook endpoint:**
-```bash
-curl -X POST http://localhost:3000/api/webhook \
-  -H "Content-Type: application/json" \
-  -d '{
-    "event": "transfer",
-    "token": "0x123abc",
-    "value": 15000,
-    "from": "0xaaa111",
-    "to": "0xbbb222"
-  }'
-```
-
-**3. Check analytics:**
-```bash
-# Get all metrics
-curl http://localhost:3000/api/analytics/metrics
-
-# Get TVL
-curl http://localhost:3000/api/analytics/tvl
-
-# Get whale transactions
-curl http://localhost:3000/api/analytics/whales
-
-# Get token-specific data
-curl http://localhost:3000/api/analytics/token/0x123abc
-```
-
-**4. Test WebSocket:**
-```bash
-# Install wscat for testing
-npm install -g wscat
-
-# Connect to WebSocket
-wscat -c ws://localhost:8080
-```
-
----
-
-## 🔧 Development
-
-### Scripts
-
-```bash
-# Development mode with auto-reload (using tsx)
-npm run dev
-
-# Build TypeScript to JavaScript
-npm run build
-
-# Run production build
-npm start
-
-# Run tests (when implemented)
-npm test
-```
-
-**Development Details:**
-- Uses `tsx watch` for hot-reloading in development
-- TypeScript strict mode enabled with advanced type safety
-- ES Modules (ESM) with `.js` extensions in imports
-
-### Adding New Analytics
-
-**1. Create analytics function in `src/core/analytics/`:**
-```typescript
-// src/core/analytics/computeNewMetric.ts
-import type { NormalizedEvent } from '../../utils/types.js';
-
-export function computeNewMetric(events: NormalizedEvent[]): number {
-  // Your analytics logic here
-  const result = events.reduce((sum, e) => sum + e.amount, 0);
-  return result;
-}
-```
-
-**2. Export in `src/core/analytics/index.ts`:**
-```typescript
-export { computeNewMetric } from './computeNewMetric.js';
-```
-
-**3. Use in `AnalyticsService`:**
-```typescript
-import { computeNewMetric } from '../core/analytics/index.js';
-
-public getNewMetric(): number {
-  const events = this.eventCache.getAll();
-  return computeNewMetric(events);
-}
-```
-
-### Adding New Routes
-
-**1. Create route file:**
-```typescript
-// src/routes/custom.route.ts
-import { Router } from 'express';
-
-const router = Router();
-
-router.get('/custom', (req, res) => {
-  res.json({ message: 'Custom endpoint' });
-});
-
-export default router;
-```
-
-**2. Import in `src/app.ts`:**
-```typescript
-import customRoutes from './routes/custom.route.js';
-
-app.use('/api/custom', customRoutes);
-```
-
----
-
-## 📊 Use Cases
-
-### DeFi Dashboards
-Real-time TVL tracking, volume metrics, and liquidity insights for DeFi protocols.
-
-### Whale Alerts
-Monitor and alert on large transactions above configurable thresholds for trading signals.
-
-### Trading Bots
-Access real-time market data, slippage estimates, and transaction patterns for automated trading.
-
-### Portfolio Trackers
-Track token movements, holdings, and transaction history across multiple wallets.
-
-### Risk Management
-Monitor slippage, volatility, and unusual transaction patterns for risk assessment.
-
-### Compliance & Monitoring
-Transaction monitoring, reporting, and audit trail for regulatory compliance.
-
----
-
-## 🐛 Troubleshooting
-
-### Port Already in Use Error
-
-**Error:**
-```
-EADDRINUSE: address already in use :::8080
-```
-
-**Solution:**
-```bash
-# macOS: Find and kill process on port 8080
-lsof -ti:8080 | xargs kill -9
-
-# Or change WS_PORT environment variable
-WS_PORT=8081 npm run dev
-```
-
-### TypeScript Compilation Errors
-
-**Solution:**
-```bash
-# Clean build directory
-rm -rf dist
-
-# Rebuild
-npm run build
-
-# Check for type errors
-npx tsc --noEmit
-```
-
-### WebSocket Connection Issues
-
-**Symptoms:**
-- Cannot connect to WebSocket
-- Connection immediately closes
-
-**Solutions:**
-1. Ensure WebSocket server is running (`npm run dev`)
-2. Check firewall isn't blocking the port
-3. Verify correct port in connection string
-4. Check browser console for CORS errors
-
-### Module Not Found Errors
-
-**Solution:**
-```bash
-# Reinstall dependencies
-rm -rf node_modules package-lock.json
-npm install
-
-# Ensure .js extensions in imports
-import { something } from './file.js';  // ✅ Correct
-import { something } from './file';     // ❌ Wrong
-```
-
----
-
-## 🚀 Deployment
-
-### Production Build
-
-```bash
-# Build the project
-npm run build
-
-# Start in production
-NODE_ENV=production npm start
-```
-
-### Docker Deployment
-
-**Dockerfile:**
-```dockerfile
-FROM node:18-alpine
-
-WORKDIR /app
-
-COPY package*.json ./
-RUN npm ci --only=production
-
-COPY . .
-RUN npm run build
-
-EXPOSE 3000 8080
-
-CMD ["npm", "start"]
-```
-
-**Build and run:**
-```bash
-docker build -t blockchain-analytics .
-docker run -p 3000:3000 -p 8080:8080 blockchain-analytics
-```
-
-### Environment-Specific Configs
-
-**Development:**
-```bash
-PORT=3000 WS_PORT=8080 npm run dev
-```
-
-**Production:**
-```bash
-NODE_ENV=production PORT=80 WS_PORT=8080 npm start
-```
-
----
-
-## 🤝 Contributing
-
-1. Fork the repository
-2. Create a feature branch (`git checkout -b feature/amazing-feature`)
-3. Commit your changes (`git commit -m 'Add amazing feature'`)
-4. Push to the branch (`git push origin feature/amazing-feature`)
-5. Open a Pull Request
-
-### Code Style
-
-- Use TypeScript strict mode
-- Follow existing code patterns
-- Add comments for complex logic
-- Use meaningful variable names
-- Write self-documenting code
-
----
-
-## 📝 License
-
-ISC License
-
----
-
-## 👥 Team
-
-Developed for **Qubic | Hack the Future**
-
----
-
-## 🔮 Future Enhancements
-
-- [ ] Add authentication/API keys
-- [ ] Implement rate limiting
-- [ ] Add database persistence (PostgreSQL/MongoDB)
-- [ ] Multi-chain support (Ethereum, Polygon, BSC)
-- [ ] Advanced AI-powered predictions
-- [ ] GraphQL API
-- [ ] Monitoring and alerting (Prometheus/Grafana)
-- [ ] Docker containerization
-- [ ] Kubernetes deployment configs
-- [ ] Unit and integration tests
-- [ ] API documentation with Swagger/OpenAPI
-- [ ] Admin dashboard
-- [ ] Event replay functionality
-- [ ] Historical data analysis
-
----
-
-## 📞 Support
-
-For issues and questions:
-- Open an issue on GitHub
-- Contact the development team
-- Check the troubleshooting section above
-
----
-
-## 🙏 Acknowledgments
-
-- Built with ❤️ for the **Qubic | Hack the Future** hackathon
-- Powered by TypeScript, Node.js, and Express
-- WebSocket real-time capabilities with ws library
-
----
-
-**Made with 💙 for the blockchain community**
+## Next Steps / Roadmap
+
+### Phase 1: Production Ready (Recommended)
+- [x] ✅ Supabase database integration
+- [ ] Add authentication (JWT/API keys)
+- [ ] Add rate limiting
+- [ ] Write unit tests
+- [ ] Enhanced error handling
+
+### Phase 2: Enhanced Analytics
+- [ ] Historical trend analysis
+- [ ] Custom alert rules
+- [ ] Advanced whale tracking
+- [ ] Market indicators
+
+### Phase 3: Blockchain Integration
+- [ ] Real RPC client implementation
+- [ ] On-chain data fetching
+- [ ] Multi-chain support
+- [ ] Smart contract event parsing
+
+### Phase 4: AI Agent Features
+- [ ] Natural language queries
+- [ ] Predictive analytics
+- [ ] Anomaly detection
+- [ ] Trading signals
+
+## Contributing
+
+This is a hackathon project for Cubic Builders 2025.
+
+## License
+
+MIT

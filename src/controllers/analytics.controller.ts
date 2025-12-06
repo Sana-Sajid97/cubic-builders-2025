@@ -6,7 +6,7 @@ import { Logger } from '../utils/logger.js';
 export class AnalyticsController {
   async getMetrics(req: Request, res: Response): Promise<void> {
     try {
-      const metrics = analyticsService.computeMetrics();
+      const metrics = await analyticsService.computeMetrics();
       res.status(200).json(metrics);
     } catch (error) {
       Logger.error('Failed to compute metrics:', error);
@@ -16,7 +16,7 @@ export class AnalyticsController {
 
   async getTVL(req: Request, res: Response): Promise<void> {
     try {
-      const tvl = analyticsService.getTVL();
+      const tvl = await analyticsService.getTVL();
       res.status(200).json({ tvl });
     } catch (error) {
       Logger.error('Failed to get TVL:', error);
@@ -26,7 +26,7 @@ export class AnalyticsController {
 
   async getWhales(req: Request, res: Response): Promise<void> {
     try {
-      const whales = analyticsService.getWhales();
+      const whales = await analyticsService.getWhales();
       res.status(200).json({ whales });
     } catch (error) {
       Logger.error('Failed to get whales:', error);
@@ -36,7 +36,7 @@ export class AnalyticsController {
 
   async getAllEvents(req: Request, res: Response): Promise<void> {
     try {
-      const events = eventProcessorService.getAllEvents();
+      const events = await eventProcessorService.getAllEvents();
       res.status(200).json({ events, count: events.length });
     } catch (error) {
       Logger.error('Failed to get events:', error);
@@ -52,7 +52,7 @@ export class AnalyticsController {
         return;
       }
 
-      const tokenEvents = eventProcessorService.getByToken(token);
+      const tokenEvents = await eventProcessorService.getByToken(token);
       const totalValue = tokenEvents.reduce((sum, e) => sum + (e.amount || 0), 0);
       const count = tokenEvents.length;
 
@@ -76,9 +76,9 @@ export class AnalyticsController {
         return;
       }
 
-      const tvl = analyticsService.computeTVLChange(token);
-      const top = analyticsService.topTransfers(token);
-      const slippage = analyticsService.estimateSlippage(token);
+      const tvl = await analyticsService.computeTVLChange(token);
+      const top = await analyticsService.topTransfers(token);
+      const slippage = await analyticsService.estimateSlippage(token);
 
       res.status(200).json({ 
         tvl, 

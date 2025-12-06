@@ -34,7 +34,7 @@ export class WebhookController {
       }
 
       // Process and cache the event
-      const normalized = eventProcessorService.processEvent(event);
+      const normalized = await eventProcessorService.processEvent(event);
       
       // Broadcast to WebSocket clients
       wsManager.broadcast({
