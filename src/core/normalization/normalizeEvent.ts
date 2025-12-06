@@ -6,7 +6,7 @@ export function normalizeEvent(event: WebhookEvent): NormalizedEvent {
     category: categorizeEventType(event.type),
     type: event.type,
     timestamp: event.timestamp,
-    amount: event.data?.amount,
+    amount: event.data?.amount || event.data?.value, // Support both 'amount' and 'value' fields
     from: event.data?.from,
     to: event.data?.to,
     metadata: event.data || {},
