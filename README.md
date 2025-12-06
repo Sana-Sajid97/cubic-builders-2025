@@ -50,7 +50,7 @@ This project provides a comprehensive real-time analytics engine for blockchain 
 ## 📁 Project Structure
 
 ```
-cubic-hackathon-x/
+cubic-builders-2025/
 ├── src/
 │   ├── config/              # Configuration files
 │   │   ├── env.ts          # Environment variables
@@ -80,8 +80,211 @@ cubic-hackathon-x/
 │   └── server.ts           # Server entry point
 ├── dist/                   # Compiled JavaScript (generated)
 ├── .env                    # Environment variables
+├── .gitignore             # Git ignore rules
 ├── tsconfig.json          # TypeScript configuration
-└── package.json           # Dependencies and scripts
+├── package.json           # Dependencies and scripts
+└── README.md              # Project documentation
+```
+
+## 🌿 Git Branches
+
+This repository uses a comprehensive branching strategy to organize development work across multiple features:
+
+### Main Branches
+
+#### `main`
+- **Purpose**: Production-ready code
+- **Description**: The main branch contains stable, tested code ready for deployment
+- **Protection**: Protected from direct commits
+- **Merging**: Only merge thoroughly tested and reviewed code from feature branches
+
+#### `develop(BETA)`
+- **Purpose**: Development integration branch
+- **Description**: Beta development branch where all feature branches are merged for integration testing
+- **Status**: Active development
+- **Base Branch**: `main`
+- **Workflow**: Feature branches merge here first before going to main
+
+### Feature Branches
+
+#### `Qubic-Agent`
+- **Purpose**: Qubic blockchain agent integration
+- **Description**: AI agent capabilities specific to Qubic blockchain
+- **Features**:
+  - Qubic network integration
+  - Smart contract interaction for Qubic
+  - Agent-based transaction preparation
+  - Qubic-specific analytics and monitoring
+- **Status**: Active development
+- **Base Branch**: `develop(BETA)`
+
+#### `feature/analytics-engine`
+- **Purpose**: Core analytics engine implementation
+- **Description**: Advanced analytics algorithms and data processing
+- **Features**:
+  - TVL computation algorithms
+  - Whale detection system
+  - Slippage estimation
+  - Volume metrics calculation
+  - Top transfers tracking
+- **Status**: Active development
+- **Base Branch**: `develop(BETA)`
+
+#### `feature/backend-api`
+- **Purpose**: Backend REST API development
+- **Description**: Express.js API endpoints and server logic
+- **Features**:
+  - Webhook endpoints for event ingestion
+  - Analytics API routes
+  - Agent API endpoints
+  - Health check endpoints
+  - Request validation and error handling
+- **Status**: Active development
+- **Base Branch**: `develop(BETA)`
+
+#### `feature/frontend-dashboard`
+- **Purpose**: Frontend dashboard UI
+- **Description**: Web-based dashboard for visualizing blockchain analytics
+- **Features**:
+  - Real-time event visualization
+  - Interactive charts and graphs
+  - Token-specific analytics views
+  - WebSocket integration for live updates
+  - Responsive design
+- **Status**: Active development
+- **Base Branch**: `develop(BETA)`
+
+#### `feature/json-cpp-contract`
+- **Purpose**: Smart contract integration (C++)
+- **Description**: JSON-based smart contract handling with C++ implementation
+- **Features**:
+  - Contract interaction layer
+  - JSON-RPC communication
+  - Transaction encoding/decoding
+  - Contract event parsing
+- **Status**: Active development
+- **Base Branch**: `develop(BETA)`
+
+#### `feature/websocket-engine`
+- **Purpose**: WebSocket real-time broadcasting system
+- **Description**: WebSocket server for live event streaming
+- **Features**:
+  - Real-time event broadcasting
+  - Client connection management
+  - Periodic updates system
+  - Message queuing and delivery
+  - Connection health monitoring
+- **Status**: Active development
+- **Base Branch**: `develop(BETA)`
+
+### Branch Workflow
+
+```
+main (production)
+  │
+  └── develop(BETA) (integration)
+        │
+        ├── Qubic-Agent
+        │     └── Qubic blockchain integration
+        │
+        ├── feature/analytics-engine
+        │     └── Analytics algorithms
+        │
+        ├── feature/backend-api
+        │     └── REST API endpoints
+        │
+        ├── feature/frontend-dashboard
+        │     └── Web dashboard UI
+        │
+        ├── feature/json-cpp-contract
+        │     └── Smart contract layer
+        │
+        └── feature/websocket-engine
+              └── Real-time broadcasting
+```
+
+### Development Workflow
+
+**1. Start working on a feature:**
+```bash
+# Fetch latest changes
+git fetch --all
+
+# Checkout the feature branch you want to work on
+git checkout feature/analytics-engine
+
+# Or create a new feature branch from develop
+git checkout -b feature/new-feature develop(BETA)
+```
+
+**2. Keep your branch updated:**
+```bash
+# Switch to your feature branch
+git checkout feature/your-feature
+
+# Pull latest changes from develop
+git fetch origin
+git merge origin/develop(BETA)
+```
+
+**3. Merge feature to develop (after review):**
+```bash
+git checkout develop(BETA)
+git merge --no-ff feature/your-feature
+git push origin develop(BETA)
+```
+
+**4. Release to production:**
+```bash
+# After testing on develop, merge to main
+git checkout main
+git merge --no-ff develop(BETA)
+git push origin main
+```
+
+### Branch Status Overview
+
+| Branch | Status | Purpose | Base |
+|--------|--------|---------|------|
+| `main` | 🟢 Stable | Production code | - |
+| `develop(BETA)` | 🟡 Active | Integration/Testing | `main` |
+| `Qubic-Agent` | 🟡 Active | Qubic blockchain agent | `develop(BETA)` |
+| `feature/analytics-engine` | 🟡 Active | Analytics algorithms | `develop(BETA)` |
+| `feature/backend-api` | 🟡 Active | REST API | `develop(BETA)` |
+| `feature/frontend-dashboard` | 🟡 Active | Web dashboard | `develop(BETA)` |
+| `feature/json-cpp-contract` | 🟡 Active | Smart contracts | `develop(BETA)` |
+| `feature/websocket-engine` | 🟡 Active | WebSocket server | `develop(BETA)` |
+
+### Useful Git Commands
+
+**View all branches:**
+```bash
+git branch -a
+```
+
+**Switch branches:**
+```bash
+git checkout <branch-name>
+```
+
+**Create and switch to new branch:**
+```bash
+git checkout -b feature/new-feature develop(BETA)
+```
+
+**Update all remote branches:**
+```bash
+git fetch --all
+```
+
+**Delete local branch:**
+```bash
+git branch -d feature/old-feature
+```
+
+**View branch commits:**
+```bash
+git log --oneline --graph --all
 ```
 
 ## 🚀 Getting Started
