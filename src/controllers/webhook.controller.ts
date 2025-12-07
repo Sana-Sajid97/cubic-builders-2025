@@ -3,6 +3,7 @@ import { eventProcessorService } from '../services/eventProcessor.service.js';
 import { Validator } from '../utils/validator.js';
 import { Logger } from '../utils/logger.js';
 import { wsManager } from '../sockets/websocket.js';
+import { MessageType, Channel } from '../types/websocket.types.js';
 
 export class WebhookController {
   async handleWebhook(req: Request, res: Response): Promise<void> {
@@ -36,10 +37,10 @@ export class WebhookController {
       // Process and cache the event
       const normalized = await eventProcessorService.processEvent(event);
       
-      // Broadcast to WebSocket clients
-      wsManager.broadcast({
-        type: 'new_event',
-        event: normalized
+      // Broadcast to WebSocket clients on the EVENTS channel
+      wsManager.broadcastToChannel(Channel.EVENTS, MessageType.EVENTS_UPDATE, {
+        event: normalized,
+        message: 'New blockchain event received'
       });
 
       Logger.info(`Webhook processed: ${event.id} for token ${payload.token}`);
