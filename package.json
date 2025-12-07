@@ -1,0 +1,9 @@
+{
+  "dependencies": {
+    "@types/node": "^24.10.1",
+    "@types/uuid": "^11.0.0",
+    "@types/ws": "^8.18.1",
+    "uuid": "^13.0.0",
+    "ws": "^8.18.3"
+  }
+}
