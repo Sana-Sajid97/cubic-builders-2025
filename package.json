@@ -1,9 +1,39 @@
 {
+  "name": "realtime-engine",
+  "version": "1.0.0",
+  "description": "Real-time analytics engine for blockchain events with WebSocket support",
+  "main": "dist/server.js",
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/server.ts",
+    "build": "tsc",
+    "start": "node dist/server.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [
+    "blockchain",
+    "analytics",
+    "real-time",
+    "webhook",
+    "websocket"
+  ],
+  "author": "",
+  "license": "ISC",
   "dependencies": {
+    "@supabase/supabase-js": "^2.86.2",
     "@types/node": "^24.10.1",
-    "@types/uuid": "^11.0.0",
     "@types/ws": "^8.18.1",
+    "axios": "^1.13.2",
+    "cors": "^2.8.5",
+    "dotenv": "^17.2.3",
+    "express": "^5.2.1",
     "uuid": "^13.0.0",
     "ws": "^8.18.3"
+  },
+  "devDependencies": {
+    "@types/cors": "^2.8.19",
+    "@types/express": "^5.0.6",
+    "tsx": "^4.21.0",
+    "typescript": "^5.9.3"
   }
 }
