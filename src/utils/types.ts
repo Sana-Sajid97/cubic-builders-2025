@@ -1,8 +1,14 @@
 export interface WebhookEvent {
   id: string;
   type: string;
+  event?: string;
   timestamp: number;
-  data: any;
+  data?: any;
+  token?: string;
+  value?: number;
+  from?: string;
+  to?: string;
+  [key: string]: any;
 }
 
 export interface EasyConnectPayload {
