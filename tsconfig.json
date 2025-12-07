@@ -1,0 +1,35 @@
+{
+  "compilerOptions": {
+    // Output directories
+    "rootDir": "./src",
+    "outDir": "./dist",
+
+    // JS target & module system
+    "target": "es2020",
+    "module": "Node16",
+    "lib": ["es2020"],
+    "types": ["node"],
+
+    // Emit options
+    "sourceMap": true,
+    "declaration": true,
+    "declarationMap": true,
+
+    // Type safety
+    "strict": true,
+    "strictNullChecks": true, // Required for exactOptionalPropertyTypes
+    "noUncheckedIndexedAccess": true,
+    "exactOptionalPropertyTypes": true,
+
+    // Module resolution
+    "moduleResolution": "node16",
+    "esModuleInterop": true,
+    "forceConsistentCasingInFileNames": true,
+    "skipLibCheck": true,
+
+    // Speed
+    "isolatedModules": false
+  },
+  "include": ["src"],
+  "exclude": ["node_modules", "dist"]
+}
