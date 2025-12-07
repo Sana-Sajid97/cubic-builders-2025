@@ -4,6 +4,7 @@ import cors from 'cors';
 import webhookRoutes from './routes/webhook.route.js';
 import analyticsRoutes from './routes/analytics.route.js';
 import agentRoutes from './routes/agent.route.js';
+import easyConnectRoutes from './routes/easyconnect.route.js';
 
 export function createApp(): Application {
   const app = express();
@@ -17,6 +18,7 @@ export function createApp(): Application {
   app.use('/api', webhookRoutes);
   app.use('/api/analytics', analyticsRoutes);
   app.use('/api/agent', agentRoutes);
+  app.use('/api/easyconnect', easyConnectRoutes);
 
   // Health check
   app.get('/health', (req, res) => {

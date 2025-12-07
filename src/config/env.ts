@@ -11,4 +11,9 @@ export const config = {
     url: process.env.SUPABASE_URL || '',
     anonKey: process.env.SUPABASE_ANON_KEY || '',
   },
+  easyConnect: {
+    enabled: process.env.EASYCONNECT_ENABLED === 'true',
+    webhookSecret: process.env.EASYCONNECT_WEBHOOK_SECRET || '',
+    defaultContracts: (process.env.EASYCONNECT_CONTRACTS || '').split(',').filter(Boolean),
+  },
 };
