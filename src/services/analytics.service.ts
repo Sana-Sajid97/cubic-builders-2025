@@ -46,6 +46,8 @@ class AnalyticsService {
     if (prices.length < 2) return 0;
 
     const latest = prices[0];
+    if (latest === undefined) return 0;
+    
     const average = prices.reduce((a, b) => a + b, 0) / prices.length;
 
     return ((latest - average) / average) * 100;

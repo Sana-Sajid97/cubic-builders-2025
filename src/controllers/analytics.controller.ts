@@ -49,6 +49,10 @@ class AnalyticsController {
   async getTokenAnalytics(req: Request, res: Response): Promise<void> {
     try {
       const { token } = req.params;
+      if (!token) {
+        res.status(400).json({ error: 'Token parameter is required' });
+        return;
+      }
       const limit = parseInt(req.query.limit as string) || 100;
       const events = await databaseService.getEventsByToken(token, limit);
       res.json({ token, events, count: events.length });
@@ -61,6 +65,10 @@ class AnalyticsController {
   async getTokenMetrics(req: Request, res: Response): Promise<void> {
     try {
       const { token } = req.params;
+      if (!token) {
+        res.status(400).json({ error: 'Token parameter is required' });
+        return;
+      }
       const metrics = await analyticsService.getTokenMetrics(token);
       res.json(metrics);
     } catch (error) {
